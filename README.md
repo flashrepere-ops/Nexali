@@ -1,29 +1,43 @@
-# NEXALI — version initiale
+# NEXALI — version interface verte
 
-## Fonctions présentes
+## Structure
+Conserver exactement cette structure à la racine du dépôt GitHub Pages :
+- `index.html`
+- `style.css`
+- `manifest.webmanifest`
+- `service-worker.js`
+- `js/app.js`
+- `js/firebase.js`
+- `js/firebase-config.js`
+- `assets/icon.svg`
+
+Les chemins HTML utilisent `./` pour fonctionner dans le sous-dossier GitHub Pages `/Nexali/`.
+
+## Publication
+1. Décompresser le ZIP.
+2. Remplacer les anciens fichiers par ceux de ce dossier en conservant la structure.
+3. Vérifier que GitHub Pages publie la branche `principal` depuis la racine `/`.
+4. Ouvrir `https://flashrepere-ops.github.io/Nexali/` puis actualiser.
+
+## Firebase
+Le projet Firebase déjà communiqué est configuré dans `js/firebase-config.js`.
+Dans Firebase Authentication > Settings > Authorized domains, ajouter `flashrepere-ops.github.io`.
+Vérifier que les fournisseurs Email/Password et Google sont activés.
+
+## Important sur Firestore
+Ce paquet suppose les collections `users`, `chats` et `chats/{chatId}/messages`.
+Ne remplace pas les règles Firestore d'un projet partagé sans les fusionner : d'autres applications du même projet Firebase pourraient en dépendre.
+
+## Fonctions de cette version
 - Inscription et connexion e-mail/mot de passe.
 - Connexion Google par popup.
-- Profil utilisateur enregistré dans `users/{uid}`.
-- Découverte des comptes inscrits.
-- Création de conversations directes à deux participants.
-- Messages texte Firestore en temps réel.
-- PWA installable avec manifeste et service worker.
+- Enregistrement du profil dans `users`.
+- Recherche/liste des utilisateurs.
+- Création de conversations privées à deux membres.
+- Envoi et réception temps réel de messages texte.
+- Interface mobile vert émeraude avec bouton NEXALI AI.
 
-## Configuration avant utilisation
-1. Vérifier que `link-pro-ba81b` est bien le projet Firebase destiné à NEXALI.
-2. Dans Firebase Authentication > Sign-in method, activer Email/Password et Google.
-3. Dans Authentication > Settings > Authorized domains, ajouter le domaine exact du site GitHub Pages.
-4. Dans Firestore Database > Rules, publier le contenu de `firestore.rules`.
-5. Déployer tous les fichiers à la racine du dépôt GitHub Pages.
+Les appels, statuts, partage de médias, notifications push et réponses IA réelles ne sont pas encore implémentés. Le bouton IA est pour l'instant une entrée visuelle avec message d'information.
 
-## Schéma Firestore
-- `users/{uid}` : profil utilisateur.
-- `chats/{chatId}` : `memberIds` (tableau de deux UID triés), `type`, `createdAt`, `updatedAt`, `lastMessage`.
-- `chats/{chatId}/messages/{messageId}` : `senderId`, `text`, `type`, `createdAt`.
-
-## Limites de cette livraison
-Cette version est le premier noyau réellement branché à Firebase : authentification, profils, discussions directes et messages texte. Les appels, groupes, statuts, médias, notifications push et assistant IA ne sont pas inclus et ne sont pas simulés. Ils seront développés dans des étapes séparées.
-
-Les règles fournies correspondent au schéma ci-dessus et remplacent les règles actuelles si tu les publies. Ne les colle que si cette base est destinée à NEXALI. La configuration Web Firebase est publique par conception ; ne publie jamais de clé privée de compte de service ou de secret serveur.
-
-GitHub Pages doit servir le site en HTTPS pour que le service worker et l'installation PWA fonctionnent.
+## Sécurité
+La configuration Firebase Web est publique par conception. Ne jamais publier de clé de compte de service ou de clé privée.

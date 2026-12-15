@@ -4,10 +4,9 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#071c16",
-  "theme_color": "#071c16",
-  "lang": "fr",
+  "background_color": "#00140c",
+  "theme_color": "#00140c",
+  "description": "Messagerie NEXALI",
   "icons": [
     {
       "src": "./assets/icon.svg",

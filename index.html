@@ -1,1 +1,93 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071c16"><meta name="description" content="NEXALI — conversations et connexions"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg"><link rel="stylesheet" href="./style.css"><title>NEXALI</title></head><body><div class="app"><header><a class="brand" href="./"><b class="logo">N</b><span><strong>NEXALI</strong><small>Connectés autrement</small></span></a><button id="profileBtn" class="round" aria-label="Profil">●</button></header><main><section id="auth"><div class="hero">N</div><p class="eyebrow">BIENVENUE SUR NEXALI</p><h1>Restez proches,<br><em>où que vous soyez.</em></h1><p class="muted">Connectez-vous pour retrouver vos conversations et vos contacts.</p><form id="authForm" class="panel"><div class="switch"><button type="button" data-mode="login" class="chosen">Connexion</button><button type="button" data-mode="register">Créer un compte</button></div><label id="nameField" class="hidden">Nom affiché<input id="name" maxlength="40" placeholder="Votre nom"></label><label>Adresse e-mail<input id="email" type="email" autocomplete="email" required placeholder="nom@exemple.com"></label><label>Mot de passe<input id="password" type="password" minlength="6" required placeholder="6 caractères minimum"></label><button class="primary" id="submitAuth">Se connecter</button><button type="button" class="google" id="google">Continuer avec Google</button></form></section><section id="home" class="hidden"><div class="heading"><div><p class="eyebrow">VOTRE ESPACE</p><h1 id="title">Messages</h1></div><button id="newChat" class="round plus">＋</button></div><div class="switch tabs"><button data-tab="chats" class="chosen">Discussions</button><button data-tab="people">Personnes</button></div><div id="list"></div><div id="people" class="hidden"></div></section><section id="thread" class="hidden"><div class="thread-head"><button id="back" class="back">‹</button><b id="threadName">Conversation</b></div><div id="messages"></div><form id="sendForm" class="composer"><input id="message" required maxlength="4000" placeholder="Écrire un message…"><button class="send" aria-label="Envoyer">➤</button></form></section><section id="profile" class="hidden"><div class="heading"><h1>Profil</h1><button id="logout" class="outline">Déconnexion</button></div><div class="panel profile"><div id="avatar" class="avatar">N</div><h2 id="userName"></h2><p id="userEmail" class="muted"></p></div></section></main><nav id="nav" class="bottom hidden"><button data-screen="home" class="chosen">▤<small>Messages</small></button><button data-screen="people">◎<small>Personnes</small></button><button data-screen="profile">◉<small>Profil</small></button></nav><div id="toast" class="toast hidden"></div></div><script type="module" src="./js/app.js"></script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#001b10">
+  <meta name="description" content="NEXALI — messagerie connectée">
+  <title>NEXALI — Discussions</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-label="NEXALI">N</div>
+        <div><div class="brand-name">NEXALI <span class="verified">✓</span></div><div class="online"><i></i><span id="presenceText">Connecte-toi</span></div></div>
+      </div>
+      <div class="top-actions">
+        <button class="round-btn" id="searchBtn" aria-label="Rechercher">⌕</button>
+        <button class="round-btn" id="addContactBtn" aria-label="Ajouter un contact">♙+</button>
+        <button class="round-btn" id="settingsBtn" aria-label="Paramètres">⚙</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="authPanel" class="auth-panel">
+        <div class="auth-card">
+          <div class="auth-title">Bienvenue sur NEXALI</div>
+          <p class="muted">Connecte-toi pour retrouver tes discussions.</p>
+          <label for="authEmail">Adresse e-mail</label>
+          <input id="authEmail" type="email" autocomplete="email" placeholder="exemple@email.com">
+          <label for="authPassword">Mot de passe</label>
+          <input id="authPassword" type="password" autocomplete="current-password" placeholder="Ton mot de passe">
+          <div class="auth-buttons">
+            <button class="primary-btn" id="loginBtn">Se connecter</button>
+            <button class="secondary-btn" id="signupBtn">Créer un compte</button>
+          </div>
+          <div class="or"><span></span>ou<span></span></div>
+          <button class="google-btn" id="googleBtn"><b>G</b> Continuer avec Google</button>
+          <p id="authMessage" class="status-message" role="status"></p>
+        </div>
+      </section>
+
+      <section id="messagingPanel" hidden>
+        <div class="section-heading">
+          <h1>Discussions</h1>
+          <select id="chatFilter" aria-label="Filtrer les discussions"><option value="all">Toutes⌄</option><option value="unread">Non lues</option></select>
+        </div>
+        <div class="search-strip" id="searchStrip" hidden><input id="searchInput" placeholder="Rechercher une discussion ou un contact"></div>
+        <div id="chatList" class="chat-list">
+          <div class="empty-state">Tes discussions apparaîtront ici.</div>
+        </div>
+        <button class="promo-card" id="promoBtn"><span class="promo-icon">➤</span><span><b>NEXALI Messenger</b><small>Reste connecté avec le monde entier</small></span><strong>›</strong></button>
+      </section>
+
+      <section id="contactsPanel" hidden>
+        <div class="section-heading"><h1>Contacts</h1><button class="text-btn" id="backToChats">Retour</button></div>
+        <div class="search-strip"><input id="contactSearch" placeholder="Rechercher un utilisateur"></div>
+        <div id="contactList" class="chat-list"><div class="empty-state">Chargement des contacts…</div></div>
+      </section>
+
+      <section id="settingsPanel" hidden>
+        <div class="section-heading"><h1>Paramètres</h1><button class="text-btn" id="settingsBack">Retour</button></div>
+        <div class="settings-card"><div class="settings-avatar" id="settingsAvatar">N</div><div><b id="settingsName">Utilisateur NEXALI</b><small id="settingsEmail" class="muted"></small></div></div>
+        <button class="secondary-btn full" id="logoutBtn">Se déconnecter</button>
+      </section>
+
+      <section id="conversationPanel" hidden>
+        <div class="conversation-head"><button class="round-btn" id="closeConversation">‹</button><div class="conversation-person"><b id="conversationName">Discussion</b><small>Conversation privée</small></div></div>
+        <div id="messages" class="messages"></div>
+        <form id="messageForm" class="composer"><input id="messageInput" autocomplete="off" placeholder="Écrire un message…"><button type="submit" aria-label="Envoyer">➤</button></form>
+      </section>
+    </main>
+
+    <button class="ai-fab" id="aiButton" aria-label="Ouvrir NEXALI AI"><span class="ai-orb">✦</span><span>NEXALI AI ✨</span></button>
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="nav-item active" data-tab="chats"><span>●</span>Discussions</button>
+      <button class="nav-item" data-tab="calls"><span>☎</span>Appels</button>
+      <button class="nav-item" data-tab="status"><span>◉</span>Statuts</button>
+      <button class="nav-item" data-tab="tools"><span>▣</span>Outils</button>
+    </nav>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="./js/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(console.warn));
+    }
+  </script>
+</body>
+</html>
